@@ -1,47 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Grade Battle</title>
   <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
+
+  <header>
+    <strong><i></i>Grade Battle</strong>
+
+    <nav>
+      <button id="play" class="on">Арена</button>
+      <button id="library">Коллекция</button>
+    </nav>
+
+    <button id="add">＋ Новая карта</button>
+  </header>
+
   <main>
-    <header>
-      <h1>Grade Battle</h1>
-      <p>Преврати оценки в карты</p>
-    </header>
- 
-    <p id="message" role="status" hidden></p>
- 
-    <form id="card-form" class="panel" novalidate>
-      <h2 id="form-title">Новая карта</h2>
-      <div class="fields">
-        <label>Студент <input name="student" autocomplete="off"></label>
-        <label>Предмет <input name="subject" autocomplete="off"></label>
-        <label>Балл <input name="score" inputmode="numeric" autocomplete="off"></label>
-        <label>Дата получения <input name="receivedAt" type="date"></label>
+    <div id="notice" role="alert"></div>
+
+    <section id="arena">
+      <div class="players">
+        <div id="blue">
+          <select id="first" aria-label="Игрок"></select>
+        </div>
+
+        <b id="vs">VS</b>
+
+        <div id="red">
+          <select id="second" aria-label="Соперник"></select>
+        </div>
       </div>
-      <button class="main" id="save">Добавить</button>
-      <button type="button" id="cancel" hidden>Отмена</button>
-    </form>
- 
-    <div class="tools">
-      <form id="filter-form">
-        <label>Фильтр по предмету <input name="subject" autocomplete="off"></label>
-        <button>Показать</button>
-      </form>
-      <form id="find-form">
-        <label>Найти карту по id <input name="id" autocomplete="off"></label>
+
+      <div id="board">
+        <div id="left"></div>
+        <div id="right"></div>
+      </div>
+
+      <p id="hint" role="status"></p>
+
+      <button id="fight" class="gold" disabled>
+        Могнуть
+      </button>
+
+      <button id="demo" class="gold" hidden>
+        Добавить 6 карт для пробы
+      </button>
+
+      <button id="rules">Как играть?</button>
+    </section>
+
+    <section id="collection" hidden>
+      <h1>Коллекция</h1>
+
+      <form id="search">
+        <input
+          id="query"
+          aria-label="Предмет или ID"
+          placeholder="Предмет или #ID"
+        >
         <button>Найти</button>
+        <button type="reset">Все</button>
       </form>
-      <button id="show-all">Все карты</button>
-    </div>
- 
-    <section id="cards" aria-label="Карты"></section>
+
+      <div id="list"></div>
+    </section>
   </main>
-  <script src="app.js"></script>
+
+  <dialog id="modal" aria-labelledby="title">
+    <button id="close" aria-label="Закрыть">×</button>
+
+    <h2 id="title"></h2>
+
+    <div id="options"></div>
+
+    <form id="editor">
+      <label>
+        Студент
+        <input name="student" required>
+      </label>
+
+      <label>
+        Предмет
+        <input name="subject" required>
+      </label>
+
+      <label>
+        Балл
+        <input name="score" type="number"
+               min="0" max="100" step="any" required>
+      </label>
+
+      <label>
+        Дата получения
+        <input name="receivedAt" type="date" required>
+      </label>
+
+      <button class="gold">Сохранить</button>
+
+      <button type="button" id="remove">
+        Удалить карту
+      </button>
+    </form>
+
+    <div id="error" role="alert"></div>
+  </dialog>
+
 </body>
 </html>
- 
