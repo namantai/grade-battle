@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grade Battle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Grade Battle</h1>
+      <p>Преврати оценки в карты</p>
+    </header>
+ 
+    <p id="message" role="status" hidden></p>
+ 
+    <form id="card-form" class="panel" novalidate>
+      <h2 id="form-title">Новая карта</h2>
+      <div class="fields">
+        <label>Студент <input name="student" autocomplete="off"></label>
+        <label>Предмет <input name="subject" autocomplete="off"></label>
+        <label>Балл <input name="score" inputmode="numeric" autocomplete="off"></label>
+        <label>Дата получения <input name="receivedAt" type="date"></label>
+      </div>
+      <button class="main" id="save">Добавить</button>
+      <button type="button" id="cancel" hidden>Отмена</button>
+    </form>
+ 
+    <div class="tools">
+      <form id="filter-form">
+        <label>Фильтр по предмету <input name="subject" autocomplete="off"></label>
+        <button>Показать</button>
+      </form>
+      <form id="find-form">
+        <label>Найти карту по id <input name="id" autocomplete="off"></label>
+        <button>Найти</button>
+      </form>
+      <button id="show-all">Все карты</button>
+    </div>
+ 
+    <section id="cards" aria-label="Карты"></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
+ 
