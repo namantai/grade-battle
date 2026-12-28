@@ -1,7 +1,9 @@
 # Grade Battle
 
-Grade Battle turns a student's grade into a card. Two players pick the same three subjects and compare scores. Win two subjects and you win the battle, even if your opponent has a higher average.
+Grade Battle turns a student's grade into a card. Two players pick the same three subjects and compare scores. The player who wins more subjects wins the battle.
 
-Use the [web page](client/) to add, edit and delete cards. You can filter the collection by subject or find a card by ID. Battles run through the [API](server/README.md#play-a-battle).
+The web interface allows users to create, edit, delete and search for cards. Players can also compete in 3 vs 3 battles directly in the arena.
 
-For setup instructions, API routes and examples, see the [server README](server/README.md).
+For setup instructions, API endpoints and examples, see the [server README](server/README.md).
+
+For battle rules, see [Battle Rules](server/README.md#battle-rules).
