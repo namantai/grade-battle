@@ -1,72 +1,17 @@
-const cards = [];
-let nextId = 1;
+import { Router } from "express";
+import { validateId } from "../middleware/middleware.js";
+import * as cards from "../controllers/cards.js";
 
-export function findAll(subject) {
-  if (!subject) return cards;
+const router = Router();
 
-  return cards.filter(card =>
-    card.subject.toLowerCase() === subject.toLowerCase()
-  );
-}
+router.param("id", validateId);
 
-export function findById(id) {
-  return cards.find(card => card.id === id);
-}
+router.get("/cards", cards.list);
+router.get("/cards/:id", cards.get);
+router.post("/cards", cards.create);
+router.patch("/cards/:id", cards.update);
+router.delete("/cards/:id", cards.remove);
 
-export function create({ student, subject, score, receivedAt }) {
-  const card = {
-    id: nextId++,
-    student: student.trim(),
-    subject: subject.trim(),
-    score,
-    receivedAt,
-    charges: 3
-  };
+router.post("/battles", cards.battle);
 
-  cards.push(card);
-  return card;
-}
-
-export function update(id, { subject, score }) {
-  const card = findById(id);
-
-  if (!card) return null;
-
-  if (subject !== undefined) card.subject = subject.trim();
-  if (score !== undefined) card.score = score;
-
-  return card;
-}
-
-export function remove(id) {
-  const index = cards.findIndex(card => card.id === id);
-
-  if (index === -1) return false;
-
-  cards.splice(index, 1);
-  return true;
-}
-
-export function play(first, second) {
-  let left = 0;
-  let right = 0;
-
-  for (const card of first) {
-    const rival = second.find(c =>
-      c.subject.toLowerCase() === card.subject.toLowerCase()
-    );
-
-    if (card.score > rival.score) left++;
-    if (card.score < rival.score) right++;
-
-    card.charges--;
-    rival.charges--;
-  }
-
-  let winner = null;
-
-  if (left > right) winner = first[0].student;
-  if (right > left) winner = second[0].student;
-
-  return { left, right, winner };
-}
+export default router;
