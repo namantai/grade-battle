@@ -5,8 +5,9 @@ Grade Battle is a web application where students turn their grades into cards an
 
 ## Team
 
-- [Nurtas Amantay](https://github.com/namantai) — server setup, middleware, models and documentation
-- [Dauren Tilek](https://github.com/DaurenTilek) — routes and controllers
+- [Nurtas Amantay](https://github.com/namantai) — project setup, Express server, middleware, frontend integration and documentation.
+- [Dauren Tilek](https://github.com/DaurenTilek) — card and battle controllers, input validation.
+- [Erasyl Madiuly](https://github.com/madiulyerasyl) — card model, data storage, battle logic and API routes.
 
 ## Tech Stack
 
@@ -178,6 +179,6 @@ All errors are returned in JSON format.
 
 ## Current Limitations
 
-Cards are stored in a JavaScript array and are lost when the server restarts. The project has no database or authentication. Battles are available through the API.
+Cards are stored in a JavaScript array and are lost when the server restarts. The project has no database or authentication.
 
 [Back to project overview](../README.md)
